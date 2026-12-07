@@ -181,7 +181,7 @@ const codriver = new CoDriver((list) => {
 });
 codriver.mode = 'signs';
 // (The spoken co-driver, mode 'voice', is switched off until a recorded
-// voice exists: see .claude/skills/codriver-voice.)
+// voice exists: see tools/codriver-voice.md.)
 try { if (localStorage.getItem('sideways.codriver') === 'off') codriver.mode = 'off'; } catch { /* ignore */ }
 
 // ---------- Stage ----------

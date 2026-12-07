@@ -3,7 +3,7 @@
 name: Deploy to GitHub Pages
 on:
   push:
-    branches: [main, master, claude/bold-mccarthy-lr2iu2]
+    branches: [main]
   workflow_dispatch:
 permissions:
   contents: read

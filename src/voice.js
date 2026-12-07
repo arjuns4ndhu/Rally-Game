@@ -2,7 +2,7 @@
 // each spoken phrase, like "left 3", "long", "100", "into", to a sound
 // file), calls are stitched together from them. Otherwise the browser's
 // own speech synthesis reads the notes out. See
-// .claude/skills/codriver-voice for how to make a recorded voice.
+// tools/codriver-voice.md for how to make a recorded voice.
 export class CoDriverVoice {
   constructor(audio) {
     this.audio = audio;          // AudioEngine: clips play through its master volume
