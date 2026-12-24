@@ -1,6 +1,6 @@
 # Sideways — project handoff
 
-Read this first in a new session. It says what the game is, how it is built, what works, what is known to be rough, and what to do next.
+Read this first in a new session, then `CLAUDE.md` (standing rules) and `docs/outline/00-game-overview.md` (the full map of the game, with four deep outlines beside it and screenshots of every screen in `docs/screens/`).
 
 ## What it is
 
@@ -32,7 +32,7 @@ Read this first in a new session. It says what the game is, how it is built, wha
 
 ## Stage codes
 
-- Random/classic codes: any integer seed.
+- Typed codes accepted: 100000–999999 (random gravel), 1e6–2e6 (championship), 3e6–4e6 (endurance), the special ranges below, 7e6+ (registered editor stages) and dates YYYYMMDD from 20260901.
 - Specials: tarmac 4000000+, night forest 4300000+, river 4600000+, street 4900000+, countryside 5200000+, mountain edge (cliff) 5500000+.
 - Editor codes `SW-<theme><weather><hills>-<pieces>` → seed 7e6+hash via `parseStageCode`/`registerStage` in `themes.js`; pieces laid by `layPieces` in `stagegen.js`.
 
@@ -45,9 +45,9 @@ Daily / classic / random / endurance (with weather and time changes) / practice 
 ```
 # dev server (any static server with no caching), from repo root
 python3 -m http.server 8766
-# tests (Chromium at /opt/pw-browsers/chromium-*/chrome-linux/chrome, software GL ~2 fps)
-NODE_PATH=$(npm root -g) node tests/run.js
-ONLY="part of test name" NODE_PATH=$(npm root -g) node tests/run.js
+# tests (Chromium at /opt/pw-browsers/chromium, software GL ~2 fps)
+CHROME_PATH=/opt/pw-browsers/chromium NODE_PATH=$(npm root -g) node tests/run.js
+ONLY="part of test name" CHROME_PATH=/opt/pw-browsers/chromium NODE_PATH=$(npm root -g) node tests/run.js
 ```
 
 Commit on `claude/bold-mccarthy-lr2iu2`, push with `git push -q origin claude/bold-mccarthy-lr2iu2`. Pages redeploys in ~1 min. Rebuild `dist/sideways.html` with `sh tools/make-single.sh` when src changes.
