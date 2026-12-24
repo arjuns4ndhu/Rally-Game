@@ -139,7 +139,7 @@ Key invariants:
 
 ## 8. Owner's brief for the next session
 
-**The owner's decision: the engine is good; redo the graphics.** The physics, stage generator, modes and content stay. The target is a new visual layer: how the world, cars, lighting, materials, post-processing and HUD look. Treat the plan in §8b as background, not the task.
+**The owner's decision: the engine is good; redo the graphics.** The reason: "retro low-poly rally" has become a crowded look (the owner has seen around ten games like it), so the new visual direction must be distinctive, not a nicer version of the same thing. Start by proposing two or three clearly different directions with mock screenshots (e.g. PS1-era dithered textures and affine wobble pushed hard; a bold flat-colour poster/screen-print look with heavy outlines and halftone; a dusk-and-dust photographic look with real materials, volumetric light and film grain; or a hand-drawn/risograph look), and let the owner pick before touching code. Whatever is chosen, the cars and the HUD should carry a signature that is recognisable in a single frame. The physics, stage generator, modes and content stay. The target is a new visual layer: how the world, cars, lighting, materials, post-processing and HUD look. Treat the plan in §8b as background, not the task.
 
 Where the look lives today (so the new session knows what to replace and what to keep):
 - `src/retro.js`: the retro pipeline (low-res target, Bayer dither, vertex wobble, faceting, pixel textures). Swapping or extending this is the single biggest visual lever.
