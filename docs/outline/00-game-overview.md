@@ -137,7 +137,21 @@ Key invariants:
 - **Stale:** the claude.ai artifact copy (version 82) lacks direct-connection multiplayer; republishing it needs the artifact tools and was blocked last time by the permission classifier.
 - **Backlog (BACKLOG.md):** more cars (buggy, Baja pickup, 90s saloon, safari 911-style coupé, Group B supercar), rally-raid open desert stage type, ElevenLabs co-driver voice (needs a key via environment secret), "crash-out" abusive co-driver pack (clean + explicit, explicit off by default), UI/UX overhaul, app-store packaging.
 
-## 8. Recommended plan for the next session (Opus 5.6)
+## 8. Owner's brief for the next session
+
+**The owner's decision: the engine is good; redo the graphics.** The physics, stage generator, modes and content stay. The target is a new visual layer: how the world, cars, lighting, materials, post-processing and HUD look. Treat the plan in §8b as background, not the task.
+
+Where the look lives today (so the new session knows what to replace and what to keep):
+- `src/retro.js`: the retro pipeline (low-res target, Bayer dither, vertex wobble, faceting, pixel textures). Swapping or extending this is the single biggest visual lever.
+- `src/scenery.js`, `src/terrain.js`, `src/street.js`, `src/country.js`, `src/trackside.js`: all world geometry, vertex colours and tree/rock kits. Materials are mostly `MeshLambertMaterial`/`MeshStandardMaterial` with flat shading.
+- `src/carModel.js`, `src/loftcar.js`: car bodies are lofted meshes; liveries are per-triangle material choices.
+- `src/weather.js`, `setupWorld` in `scenery.js`: sky dome, sun, fog, rain and snow.
+- `src/particles.js`, `src/tyremarks.js`: dust, sparks, splashes, marks.
+- `css/style.css`, `index.html`: HUD and menus (fonts, colours, scanlines).
+- Interfaces to keep so nothing else breaks: `buildScenery` returns `{group, terrain, obstacles}`; `terrain.heightAt`/`nearestRoad`; `buildCarModel(spec, opts)` API (`root body wheels paint setGlow setCockpit setColor dent repair setWheelStyle update dispose`); `stage.walls`/`wallSide`; `retro.render`/`setSize`; `window.__sideways` members. Tests 2, 10, 24 and 32 guard most of these.
+- The `threejs-aaa-graphics-builder` and `threejs-3d-generator` skills in `.claude/skills/` exist for this kind of work.
+
+## 8b. Background plan (lower priority than the graphics redo)
 
 Do not rewrite the game. The engine, generator and content are sound and tested; a rewrite would throw away ~13k lines that work and every saved best/ghost keyed to the current generator. Continue the repo on the same branch, in this order:
 
