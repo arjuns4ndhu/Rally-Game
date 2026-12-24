@@ -146,7 +146,14 @@ The owner's read on the competition: they run worse engines but some look better
 2. **Materials and surface.** Everything is flat vertex colour. Add subtle gradients and grain, road ruts and a wet sheen in rain, dust and mud accumulating on the car body, a slight specular on paint.
 3. **Camera and motion feel.** FOV kick under throttle, camera lag and roll on slides, lingering dust, edge speed lines or radial blur at high speed, a landing jolt.
 4. **Post-processing.** Bloom on lamps, tail lights, fireworks and the sun; vignette; film grain; optional chromatic aberration; a proper colour LUT. Today `retro.js` only does dither and wobble.
-Keep the retro pipeline as one selectable look rather than the only one, so the new look and the old one can be compared on the same stage. The physics, stage generator, modes and content stay. The target is a new visual layer: how the world, cars, lighting, materials, post-processing and HUD look. Treat the plan in §8b as background, not the task.
+Keep the retro pipeline as one selectable look rather than the only one, so the new look and the old one can be compared on the same stage.
+
+**Cars first.** The owner's view is that the car models are the biggest single gap, and that a Blender MCP in the new session makes them cheap to fix. Today every body is lofted in code (`src/loftcar.js`, driven by per-car profile tables in `src/carModel.js`); that was the best option without a modelling tool, and it is why the cars read as blocky. Plan:
+1. Model each of the six cars in Blender via the MCP (low-poly but with real silhouettes, ~2–6k tris, flat-shaded, separate objects for body, each wheel, glass, lamps, spoiler), export glTF with a vertex-colour or small palette texture, and keep the files in `assets/cars/`. Still no real brand names or logos on anything visible, and keep the made-up names.
+2. Load with `GLTFLoader` from the same CDN as Three.js, inside a new `src/gltfcar.js` that returns the exact object `buildCarModel` returns today (`root body wheels paint setGlow setCockpit setColor dent repair setWheelStyle update dispose`), so physics, cameras, ghosts, multiplayer and the garage preview don't change. Dents can become a vertex displacement on the body mesh; liveries become a palette texture swap or per-material colour, so the livery editor keeps working.
+3. Add the glTF files to `SHELL` in `sw.js` and to `tools/make-single.sh` (base64 inline for the single-file build), and preload them on the loading screen.
+4. Then lighting, materials, camera feel and post-processing as above.
+Tests 2 and 24 cover the car API; keep them green at each step. The physics, stage generator, modes and content stay. The target is a new visual layer: how the world, cars, lighting, materials, post-processing and HUD look. Treat the plan in §8b as background, not the task.
 
 Where the look lives today (so the new session knows what to replace and what to keep):
 - `src/retro.js`: the retro pipeline (low-res target, Bayer dither, vertex wobble, faceting, pixel textures). Swapping or extending this is the single biggest visual lever.
